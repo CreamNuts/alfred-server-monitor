@@ -8,6 +8,14 @@
 
 Rust 기반 on-demand 백그라운드 daemon + **Alfred 6 Native UI (`Alfred UI Toolkit`)**로 멀티 서버 **GPU**, **System (CPU · RAM · Disk · Load · Uptime)** 현황과 **SSH 런처**를 하나의 Alfred 창에 통합한 모니터링 도구입니다.
 
+![GPU Monitor 탭](docs/screenshots/gpu-tab.png)
+
+## 스크린샷
+
+| System Monitor (`sys` / `⌘2`) | SSH Launcher (`ssh` / `⌘3`) |
+| :---: | :---: |
+| ![System Monitor 탭](docs/screenshots/sys-tab.png) | ![SSH Launcher 탭](docs/screenshots/ssh-tab.png) |
+
 ## 사용법
 
 Alfred에서 키워드를 입력하면 Enter 없이 바로 열리며, 창 내부에서 `⌘1` / `⌘2` / `⌘3`으로 즉시 전환됩니다.

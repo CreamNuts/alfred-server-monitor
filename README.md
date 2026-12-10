@@ -8,6 +8,14 @@ English | [한국어](README.ko.md)
 
 Fast Rust on-demand daemon + **Alfred 6 Native UI (`Alfred UI Toolkit`)** for monitoring multi-server **GPUs**, **System resources (CPU / RAM / Disk / Load / Uptime)**, and launching **SSH** sessions — all inside one unified Alfred window.
 
+![GPU Monitor Tab](docs/screenshots/gpu-tab.png)
+
+## Screenshots
+
+| System Monitor (`sys` / `⌘2`) | SSH Launcher (`ssh` / `⌘3`) |
+| :---: | :---: |
+| ![System Monitor Tab](docs/screenshots/sys-tab.png) | ![SSH Launcher Tab](docs/screenshots/ssh-tab.png) |
+
 ## Usage
 
 Open any tab directly in Alfred (no extra Enter needed) or switch in place with `⌘1` / `⌘2` / `⌘3`:
