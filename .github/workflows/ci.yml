@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run tests
+        run: cargo test
+
+      - name: Validate Alfred workflow plist & UI JSON
+        run: |
+          plutil -lint workflow/info.plist
+          python3 - <<'PY'
+          import json
+          doc = json.load(open("workflow/ServerMonitor.alfredui/ui.json", encoding="utf-8"))
+          seen, dups = set(), []
+          def walk(o):
+              if isinstance(o, dict):
+                  if o.get("layout") == "grid":
+                      assert "rows" in o and "cols" in o and "columns" not in o, f"Invalid grid: {o.get('id')}"
+                  if "id" in o:
+                      if o["id"] in seen:
+                          dups.append(o["id"])
+                      seen.add(o["id"])
+                  for v in o.values():
+                      walk(v)
+              elif isinstance(o, list):
+                  for v in o:
+                      walk(v)
+          walk(doc)
+          assert not dups, f"Duplicate IDs in ui.json: {dups}"
+          print(f"ui.json validated OK ({len(seen)} unique IDs)")
+          PY

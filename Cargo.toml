@@ -1,0 +1,23 @@
+[package]
+name = "srvmon"
+version = "0.1.0"
+edition = "2024"
+description = "Fast Rust on-demand daemon & Alfred 6 native UI for multi-server GPU, System (CPU/RAM/Disk) & SSH monitoring"
+license = "MIT"
+repository = "https://github.com/CreamNuts/alfred-server-monitor"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "process", "sync", "time", "io-util", "signal"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
