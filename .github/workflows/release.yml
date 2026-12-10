@@ -44,7 +44,6 @@ jobs:
           file dist/srvmon-universal
 
       - name: Optional Apple Developer ID code-signing & notarization
-        if: ${{ secrets.APPLE_CERT_BASE64 != '' && secrets.APPLE_SIGNING_IDENTITY != '' }}
         env:
           APPLE_CERT_BASE64: ${{ secrets.APPLE_CERT_BASE64 }}
           APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
@@ -53,6 +52,10 @@ jobs:
           APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
           APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
         run: |
+          if [[ -z "$APPLE_CERT_BASE64" || -z "$APPLE_SIGNING_IDENTITY" ]]; then
+            echo "Skipping code-signing & notarization (Apple Developer ID secrets not configured)."
+            exit 0
+          fi
           KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
           KEYCHAIN_PASS="$(uuidgen)"
           echo "$APPLE_CERT_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
